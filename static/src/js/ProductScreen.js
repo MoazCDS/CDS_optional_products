@@ -7,6 +7,7 @@ import { MultiSelectionPopup } from "./MultiSelectionPopup";
 
 patch(ProductScreen.prototype, {
     async addProductToOrder(product) {
+        if (this.pos.config.optional_products === false) { return super.addProductToOrder(product) }
         const optionalProducts = product.optional_product_ids || [];
         if (optionalProducts.length > 0) {
             const items = optionalProducts.map((p) => {

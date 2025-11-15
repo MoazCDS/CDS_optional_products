@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<odoo>
+    <record id="pos_config_view_form_inherit_optional_products" model="ir.ui.view">
+        <field name="name">pos.config.view.form.inherit.optional.products</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting/field[@name='is_posbox']/../.." position="after">
+                <setting string="Display Optional Products">
+                    <field name="optional_products"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -21,6 +21,7 @@
     'version': '0.1',
     'depends': ['point_of_sale'],
     'data': [
+        "views/pos_config_view.xml",
         "views/product_template_view.xml"
     ],
     'assets': {
