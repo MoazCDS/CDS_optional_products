@@ -1,0 +1,29 @@
+<t t-name="cds_pos_optional_products.MultiSelectionPopup" owl="1">
+    <Dialog title="props.title" size="props.size">
+        <div class="d-flex flex-column gap-2 p-3">
+
+            <div t-foreach="props.list" t-as="item" t-key="item.id"
+                class="d-flex align-items-center gap-2"
+                style="cursor: pointer;">
+
+                    <input type="checkbox"
+                        t-on-click="() => this.toggleItem(item.id, event)"
+                        t-att-checked="state.selectedIds.includes(item.id)"
+                        />
+                    <span t-esc="item.label"/>
+            </div>
+
+        </div>
+        <t t-set-slot="footer">
+            <div class="d-flex justify-content-end gap-3 p-3">
+                <button class="btn btn-secondary" t-on-click="cancel">
+                    <t t-esc="props.cancelText"/>
+                </button>
+
+                <button class="btn btn-primary" t-on-click="confirm">
+                    <t t-esc="props.confirmText"/>
+                </button>
+            </div>
+        </t>
+    </Dialog>
+</t>
